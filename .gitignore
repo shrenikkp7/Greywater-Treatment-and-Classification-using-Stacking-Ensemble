@@ -1,0 +1,3 @@
+# Ignore model artifacts
+model_files/
+*.joblib
