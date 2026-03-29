@@ -1,0 +1,135 @@
+{% extends "predictor/base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="text-center py-5 bg-light shadow-sm rounded mb-5">
+  <div class="container">
+    <h1 class="fw-bold display-5 mb-3 text-primary">
+      Greywater Contamination Classification and Treatment Recommendation
+    </h1>
+    <p class="lead text-muted">
+      A Machine Learning–based approach for sustainable water reuse and smart treatment prediction
+    </p>
+  </div>
+</section>
+
+<!-- Section 1: What is Greywater -->
+<section class="container mb-5">
+  <h3 class="fw-bold text-secondary mb-3">1️⃣ What is Greywater & Why Reuse It?</h3>
+  <p>
+    <strong>Definition:</strong> Greywater is household wastewater from showers, baths, sinks, laundry, and kitchen (but not toilet or blackwater).
+  </p>
+  <p class="fst-italic">
+    “According to a report from the United Nations, water shortages will affect 2.7 billion people by 2025, which means 1 out of every 3 people in the world will be affected by this problem. Reusing greywater has become a good way to solve this problem.”
+  </p>
+  <p>
+    In homes, <strong>50–80% of wastewater is greywater</strong> and can be reused. Reusing it reduces freshwater demand,
+    cuts water bills (a household can save up to ~40,000 gallons/year), and lowers pollution of rivers and groundwater.
+  </p>
+</section>
+
+<!-- Section 2: About the Project -->
+<section class="container mb-5">
+  <h3 class="fw-bold text-secondary mb-3">2️⃣ What This Project Is About</h3>
+  <p>
+    This project introduces a compact <strong>three-stage Machine Learning (ML) pipeline</strong> that:
+  </p>
+  <ul>
+    <li><strong>Stage 1:</strong> Classifies greywater as <em>Safe</em> or <em>Unsafe</em></li>
+    <li><strong>Stage 2:</strong> Detects the dominant contaminant type</li>
+    <li><strong>Stage 3:</strong> Recommends the best treatment method</li>
+  </ul>
+  <p>
+    Together, these stages enable <strong>fast, low-cost greywater reuse</strong> and promote sustainable water management.
+  </p>
+</section>
+
+<!-- Section 3: Stage 1 -->
+<section class="container mb-5">
+  <div class="card shadow-sm border-0">
+    <div class="row g-0 align-items-center">
+      <div class="col-md-5 text-center p-3">
+        <img src="{% static 'predictor/images/Stage-1.jpg' %}" class="img-fluid rounded" alt="Stage 1">
+      </div>
+      <div class="col-md-7 p-4">
+        <h4 class="fw-bold text-primary mb-3">Stage 1 — Water Quality Classification</h4>
+        <p>
+          <strong>Inputs:</strong> pH, Turbidity, Conductivity, TDS, DO, BOD, COD, Nitrate, Phosphate, Heavy Metals, Microbial Count, Oil/Grease.
+        </p>
+        <p>
+          <strong>Task:</strong> Classify water as <em>Safe</em> or <em>Unsafe</em> using
+          <strong>XGBoost, Random Forest,</strong> and <strong>MLP</strong>; final decision made via stacking with Logistic Regression.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: Stage 2 -->
+<section class="container mb-5">
+  <div class="card shadow-sm border-0">
+    <div class="row g-0 align-items-center flex-md-row-reverse">
+      <div class="col-md-5 text-center p-3">
+        <img src="{% static 'predictor/images/Stage-2.jpg' %}" class="img-fluid rounded" alt="Stage 2">
+      </div>
+      <div class="col-md-7 p-4">
+        <h4 class="fw-bold text-primary mb-3">Stage 2 — Contaminant Type Classification</h4>
+        <p>
+          <strong>Task:</strong> Multi-class classification — <em>Chemical-heavy</em>, <em>Microbial-heavy</em>,
+          <em>Heavy-metal-heavy</em>, <em>Mixed</em>, or <em>NR</em> — using
+          <strong>XGBoost/LightGBM, Random Forest,</strong> and <strong>SVM</strong>; stacked ensemble finalizes the label.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: Stage 3 -->
+<section class="container mb-5">
+  <div class="card shadow-sm border-0">
+    <div class="row g-0 align-items-center">
+      <div class="col-md-5 text-center p-3">
+        <img src="{% static 'predictor/images/Stage-3.jpg' %}" class="img-fluid rounded" alt="Stage 3">
+      </div>
+      <div class="col-md-7 p-4">
+        <h4 class="fw-bold text-primary mb-3">Stage 3 — Treatment Recommendation</h4>
+        <p>
+          <strong>Task:</strong> Recommend one treatment method from:
+          <em>Membrane Filtration, UV/Chlorination, Combined, Biochar, Activated Carbon,</em> or <em>Sand Filter</em>.
+        </p>
+        <p>
+          <strong>Models:</strong> Decision Tree, XGBoost/LightGBM, Random Forest — with a stacked ensemble to select the most suitable recommendation.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="text-center py-5">
+  <a href="/predict/" class="btn btn-primary btn-lg shadow">
+    🔍 Try Prediction
+</a>
+</section>
+
+<style>
+  section h3 {
+    border-left: 6px solid #007bff;
+    padding-left: 10px;
+  }
+  p, li {
+    font-size: 1.05rem;
+    color: #333;
+  }
+  .card {
+    border-radius: 1rem;
+    background: #fff;
+  }
+  img {
+    max-height: 250px;
+    object-fit: contain;
+  }
+</style>
+
+{% endblock %}

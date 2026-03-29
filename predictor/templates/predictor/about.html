@@ -1,0 +1,73 @@
+{% extends "predictor/base.html" %}
+{% block content %}
+
+<div class="container my-5 p-4 bg-white rounded shadow-sm">
+  <h2 class="fw-bold text-center text-primary mb-4">👨‍💻 Project Developers</h2>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle text-center">
+      <thead class="table-dark">
+        <tr>
+          <th scope="col">BATCH NO</th>
+          <th scope="col">ROLL NUMBER</th>
+          <th scope="col">STUDENT NAME</th>
+          <th scope="col">PH. NO</th>
+          <th scope="col">EMAIL ID</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="4"><strong>01</strong></td>
+          <td>22891A1243</td>
+          <td>P. SHRENIK KUMAR</td>
+          <td>7981542410</td>
+          <td><a href="mailto:shrenik.pittala@gmail.com">shrenik.pittala@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td>22891A1225</td>
+          <td>K. BALAJI</td>
+          <td>9390716741</td>
+          <td><a href="mailto:katikabalaji15@gmail.com">katikabalaji15@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td>22891A1252</td>
+          <td>S. SAI VARDHAN</td>
+          <td>8919472375</td>
+          <td><a href="mailto:salakulasai05@gmail.com">salakulasai05@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td>22891A1246</td>
+          <td>P. SHIVASAI</td>
+          <td>7981966281</td>
+          <td><a href="mailto:puvvadashivasai9849@gmail.com">puvvadashivasai9849@gmail.com</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="text-center mt-4">
+    <h5 class="fw-bold">
+      Name of the Guide:
+      <span class="text-danger">Prof. B.V. Chowdary</span>
+    </h5>
+  </div>
+</div>
+
+<style>
+  table {
+    border: 1px solid #ddd;
+  }
+  th, td {
+    vertical-align: middle !important;
+    font-size: 1rem;
+  }
+  a {
+    color: #0d6efd;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends "predictor/base.html" %}
+{% block content %}
+<h2 class="text-center mb-4">💧 Make Prediction</h2>
+
+{% if error %}
+  <div class="alert alert-danger text-center">{{ error }}</div>
+{% endif %}
+
+<form id="predictionForm" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+  {% csrf_token %}
+
+  <div class="card shadow p-4 mb-4">
+    <h5 class="text-secondary mb-4 fw-bold">Manual Input</h5>
+    <div class="row g-4">
+      {% for field in form %}
+        {% if field.name != 'csv_file' %}
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">{{ field.label }}</label>
+          <!-- ✅ Native Django input rendering with styling -->
+          <div class="input-container">
+            {{ field }}
+          </div>
+          <div class="invalid-feedback">
+            Please enter a valid {{ field.label }} within the allowed range.
+          </div>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="text-center mt-4">
+    <button id="submitBtn" class="btn btn-lg btn-predict px-5 py-2" type="submit">
+      🔍 Predict
+    </button>
+  </div>
+</form>
+
+<!-- ✅ CSS Enhancements -->
+<style>
+  /* Input and label alignment */
+  .form-label {
+    font-size: 0.95rem;
+    color: #333;
+  }
+
+  input[type="number"] {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #bbb;
+    padding: 6px 10px;
+    transition: all 0.2s ease-in-out;
+    font-size: 0.9rem;
+  }
+
+  input[type="number"]:focus {
+    border-color: #666;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+    outline: none;
+  }
+
+  /* Predict button styling */
+  .btn-predict {
+    background: linear-gradient(135deg, #444, #666);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+  }
+
+  .btn-predict:hover {
+    background: linear-gradient(135deg, #555, #777);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.93);
+    border: none;
+    border-radius: 15px;
+  }
+
+  .input-container {
+    margin-top: 3px;
+  }
+</style>
+
+<!-- ✅ Validation Script (Unchanged Logic) -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const form = document.getElementById('predictionForm');
+  const inputs = form.querySelectorAll('input[type="number"]');
+  const submitBtn = document.getElementById('submitBtn');
+
+  function validateInputs() {
+    let allValid = true;
+    inputs.forEach(input => {
+      const min = parseFloat(input.min);
+      const max = parseFloat(input.max);
+      const val = parseFloat(input.value);
+      if (isNaN(val)) {
+        input.classList.remove('is-invalid', 'is-valid');
+        allValid = false;
+      } else if (val < min || val > max) {
+        input.classList.add('is-invalid');
+        input.classList.remove('is-valid');
+        allValid = false;
+      } else {
+        input.classList.remove('is-invalid');
+        input.classList.add('is-valid');
+      }
+    });
+    submitBtn.disabled = !allValid;
+  }
+
+  inputs.forEach(input => input.addEventListener('input', validateInputs));
+  form.addEventListener('submit', function(event) {
+    validateInputs();
+    if (submitBtn.disabled) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  });
+});
+</script>
+{% endblock %}
